@@ -47,5 +47,5 @@ zamknijKomuniakt.addEventListener("click", ()=>{
 formularz.addEventListener("reset", () => {
   [nazwa, min, max, kategoria, cena].forEach((pole) => {
     pole.classList.remove("is-valid", "is-invalid");
-  });
+  }); 
 });
