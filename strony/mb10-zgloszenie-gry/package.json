@@ -1,0 +1,18 @@
+{
+  "name": "mb10-zgloszenie-gry",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node serwer.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "boostrap": "^2.0.0",
+    "bootstrap": "^5.3.9",
+    "express": "^5.3.0"
+  }
+}
