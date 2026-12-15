@@ -17,12 +17,12 @@
         <div class="row g-4">
             <section class="col-12 col-lg-5">
                 <h2 class="h5 mb-3">Zgłoś grę</h2>
-                <div id="komunikat" class="alert alert-success alert-dismissable d-none" role="alert">
+                <div id="komunikat" class="alert alert-success alert-dismissible d-none" role="alert">
                     <span id="komunikat-tekst"></span>
                     <button type="button" class="btn-close" id="zamknij-komunikat" aria-label="Zamknij"></button>
                 </div>
 
-                <form id="formularz-gry">
+                <form id="formularz-gry" novalidate>
                     <div class="mb-3">
                         <label for="nazwa" class="form-label">Nazwa gry</label>
                         <input type="text" class="form-control" id="nazwa" name="nazwa" placeholder="costam required">
@@ -68,7 +68,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-primary">Zgłoś grę</button>
-                    <button type="reset" class="btn btn-outside-secondary">Wyczyść</button>
+                    <button type="reset" class="btn btn-outline-secondary">Wyczyść</button>
                 </form>
             </section>
             <section class="col-12 col-lg-7">
