@@ -4,6 +4,10 @@ const min = document.getElementById("min");
 const max = document.getElementById("max");
 const kategoria = document.getElementById("kategoria");
 const cena = document.getElementById("cena");
+const komunikat = document.getElementById("komunikat");
+const komunikatTekst = document.getElementById("komunikat-tekst");
+const zamknijKomuniakt = document.getElementById("zamknij-komunikat");
+const dostepna = document.getElementById("dostepna");
 
 
 const oznacz = (pole, poprawne) => {
@@ -13,6 +17,7 @@ const oznacz = (pole, poprawne) => {
 
 formularz.addEventListener("submit", (zdarzenie) => {
     zdarzenie.preventDefault();
+    komunikat.classList.add("d-none");
 
     const nazwaOk = nazwa.value.trim().length >= 2;
     const minOk = Number(min.value) >= 1;
@@ -28,6 +33,19 @@ formularz.addEventListener("submit", (zdarzenie) => {
     oznacz(cena, cenaOk);
 
     if(nazwaOk && minOk && maxOk && kategoriaOk && cenaOk){
-        console.log("Formularz poprawny");
+        const dostepnosc = dostepna.checked ? "dostępna" : "niedostępna";
+        komunikatTekst.textContent = `Zgłoszono grę "${nazwa.value.trim()}" za ${cena.value} zł (${dostepnosc}).`;
+        komunikat.classList.remove("d-none");
+        formularz.reset();
     }
+});
+
+zamknijKomuniakt.addEventListener("click", ()=>{
+  komunikat.classList.add("d-none");
+});
+
+formularz.addEventListener("reset", () => {
+  [nazwa, min, max, kategoria, cena].forEach((pole) => {
+    pole.classList.remove("is-valid", "is-invalid");
+  });
 });
