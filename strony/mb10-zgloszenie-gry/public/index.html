@@ -17,7 +17,59 @@
         <div class="row g-4">
             <section class="col-12 col-lg-5">
                 <h2 class="h5 mb-3">Zgłoś grę</h2>
+                <div id="komunikat" class="alert alert-success alert-dismissable d-none" role="alert">
+                    <span id="komunikat-tekst"></span>
+                    <button type="button" class="btn-close" id="zamknij-komunikat" aria-label="Zamknij"></button>
+                </div>
 
+                <form id="formularz-gry">
+                    <div class="mb-3">
+                        <label for="nazwa" class="form-label">Nazwa gry</label>
+                        <input type="text" class="form-control" id="nazwa" name="nazwa" placeholder="costam required">
+                        <div class="invalid-feedback">Wpisz nazwę (co najmniej 2 znaki).</div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label for="min" class="form-label">Min. graczy</label>
+                            <input type="number" class="form-control" name="min" id="min" min="1" required>
+                            <div class="invalid-feedback">Minimum to 1 gracz.</div>
+                        </div>
+                        <div class="col-6">
+                            <label for="max" class="form-label">Maks. gracz</label>
+                            <input type="number" class="form-control" name="max" id="max" min="1" required>
+                            <div class="invalid-feedback">Maksimum musi być so najmniej równe minimum</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="kategoria" class="form-label">Kategoria</label>
+                        <select class="form-select" name="kategoria" id="kategoria" required>
+                            <option value="" selected>Wybierz...</option>
+                            <option>Strategiczna</option>
+                            <option>Rodzinna</option>
+                            <option>Imprezowa</option>
+                        </select>
+                        <div class="invalid-feedback">Wybierz kategorię.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cena" class="form-label">Cena</label>
+                        <div class="input-group has-validation">
+                            <input type="number" class="form-control" name="cena" id="cena" min="1" required>
+                            <span class="input-group-text">zł</span>
+                            <div class="invalid-feedback">Podaj cenę w pełnych złotych (co najmniej 1)</div>
+                        </div>
+                    </div>
+
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" name="dostepna" role="switch" id="dostepna" checked>
+                        <label class="form-check-label" for="dostepna">Dostępna do wypożyczenia</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Zgłoś grę</button>
+                    <button type="reset" class="btn btn-outside-secondary">Wyczyść</button>
+                </form>
             </section>
             <section class="col-12 col-lg-7">
                 <h2 class="h5 mb-3">Gry w katalogu</h2>
